@@ -51,7 +51,7 @@ export function ProductCard({ product }) {
         <Img
           src={product.image}
           alt={product.name}
-          className="aspect-square w-full transition duration-500 group-hover:scale-105"
+          className="aspect-[394/363] w-full transition duration-500 group-hover:scale-105"
         />
       </Link>
       <div className="mt-2 flex items-center justify-between gap-2 text-cream">

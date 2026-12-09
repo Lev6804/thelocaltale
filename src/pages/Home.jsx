@@ -20,20 +20,20 @@ function Hero() {
   const go = (n) => setI((n + heroSlides.length) % heroSlides.length)
 
   return (
-    <section className="relative isolate min-h-[420px] overflow-hidden md:min-h-[560px]">
+    <section className="relative isolate h-[480px] overflow-hidden md:aspect-[1280/956] md:h-auto md:max-h-[88vh] md:min-h-[520px] md:w-full">
       {heroSlides.map((s, n) => (
         <div
           key={s.title}
           aria-hidden={n !== i}
           className={`absolute inset-0 -z-10 transition-opacity duration-1000 ${n === i ? 'opacity-100' : 'opacity-0'}`}
         >
-          <Img src={s.image} alt={s.title} className={`h-full w-full ${n === i ? 'slow-zoom' : ''}`} />
+          <Img src={s.image} alt={s.title} className={`h-full w-full object-cover object-center ${n === i ? 'slow-zoom' : ''}`} />
         </div>
       ))}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-wine/80 via-wine/30 to-transparent" />
       <div
         key={i}
-        className="mx-auto flex max-w-[1280px] flex-col justify-center px-5 py-16 md:min-h-[560px] md:px-10"
+        className="absolute inset-0 mx-auto flex max-w-[1280px] flex-col justify-center px-5 md:px-10"
       >
         <h1 className="gold-text fade-up max-w-xl text-5xl leading-[0.95] uppercase md:text-7xl">{slide.title}</h1>
         <p className="fade-up mt-5 max-w-sm text-sm leading-relaxed text-cream/90" style={{ animationDelay: '150ms' }}>
