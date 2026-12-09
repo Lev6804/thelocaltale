@@ -40,7 +40,7 @@ function Hero() {
           {slide.text}
         </p>
         <Link
-          to="/danh-muc"
+          to={slide.to ?? '/danh-muc'}
           style={{ animationDelay: '300ms' }}
           className="fade-up mt-6 w-fit rounded-full border border-gold px-6 py-2 text-xs tracking-widest text-champagne uppercase transition hover:bg-gold hover:text-wine"
         >

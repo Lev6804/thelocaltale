@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { Logo } from './ui.jsx'
+import { contact } from '../data.js'
 
 const nav = [
   { to: '/', label: 'Trang chủ' },
@@ -94,9 +95,9 @@ function Footer() {
           <Link to="/ve-chung-toi" className={col}>Về chúng tôi</Link>
         </nav>
         <address className="space-y-1 text-xs not-italic leading-relaxed opacity-80">
-          <p>Contact: [số điện thoại]</p>
-          <p>Email: [email liên hệ]</p>
-          <p>Địa chỉ: [địa chỉ cửa hàng]</p>
+          <p>Contact: <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} className="hover:text-gold">{contact.phone}</a></p>
+          <p>Email: <a href={`mailto:${contact.email}`} className="hover:text-gold">{contact.email}</a></p>
+          <p>Địa chỉ: {contact.address}</p>
         </address>
       </div>
     </footer>
