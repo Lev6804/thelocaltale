@@ -1,7 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Img, ProductCard } from '../components/ui.jsx'
-import { featured, heroSlides, products } from '../data.js'
+import { Reveal } from '../components/motion.jsx'
+import { approach, featured, groups, heroSlides, products } from '../data.js'
+
+const groupBlurb = {
+  'Dịp lễ': 'Tết, Trung Thu, 8/3, 20/10 và mọi dịp trao gửi yêu thương.',
+  'Vùng miền': 'Đặc sản và nghề thủ công từ Bắc, Trung, Nam và Tây Bắc.',
+  'Doanh nghiệp': 'Quà tri ân đối tác, khách hàng và nhân sự theo thương hiệu.',
+}
 
 function Hero() {
   const [i, setI] = useState(0)
@@ -10,17 +17,32 @@ function Hero() {
     const t = setInterval(() => setI((n) => (n + 1) % heroSlides.length), 7000)
     return () => clearInterval(t)
   }, [])
+  const go = (n) => setI((n + heroSlides.length) % heroSlides.length)
 
   return (
     <section className="relative isolate min-h-[420px] overflow-hidden md:min-h-[560px]">
-      <Img src={slide.image} alt={slide.title} className="absolute inset-0 -z-10 h-full w-full" />
+      {heroSlides.map((s, n) => (
+        <div
+          key={s.title}
+          aria-hidden={n !== i}
+          className={`absolute inset-0 -z-10 transition-opacity duration-1000 ${n === i ? 'opacity-100' : 'opacity-0'}`}
+        >
+          <Img src={s.image} alt={s.title} className={`h-full w-full ${n === i ? 'slow-zoom' : ''}`} />
+        </div>
+      ))}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-wine/80 via-wine/30 to-transparent" />
-      <div className="mx-auto flex max-w-[1280px] flex-col justify-center px-5 py-16 md:min-h-[560px] md:px-10">
-        <h1 className="gold-text max-w-xl text-5xl leading-[0.95] uppercase md:text-7xl">{slide.title}</h1>
-        <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/90">{slide.text}</p>
+      <div
+        key={i}
+        className="mx-auto flex max-w-[1280px] flex-col justify-center px-5 py-16 md:min-h-[560px] md:px-10"
+      >
+        <h1 className="gold-text fade-up max-w-xl text-5xl leading-[0.95] uppercase md:text-7xl">{slide.title}</h1>
+        <p className="fade-up mt-5 max-w-sm text-sm leading-relaxed text-cream/90" style={{ animationDelay: '150ms' }}>
+          {slide.text}
+        </p>
         <Link
           to="/danh-muc"
-          className="mt-6 w-fit rounded-full border border-gold px-6 py-2 text-xs tracking-widest text-champagne uppercase hover:bg-gold hover:text-wine"
+          style={{ animationDelay: '300ms' }}
+          className="fade-up mt-6 w-fit rounded-full border border-gold px-6 py-2 text-xs tracking-widest text-champagne uppercase transition hover:bg-gold hover:text-wine"
         >
           Khám phá
         </Link>
@@ -30,15 +52,22 @@ function Hero() {
           <button
             key={s.title}
             aria-label={`Slide ${n + 1}`}
-            onClick={() => setI(n)}
-            className={`h-2 w-2 rounded-full ${n === i ? 'bg-cream' : 'bg-cream/40'}`}
+            onClick={() => go(n)}
+            className={`h-2 rounded-full transition-all ${n === i ? 'w-6 bg-cream' : 'w-2 bg-cream/40'}`}
           />
         ))}
       </div>
       <button
+        aria-label="Slide trước"
+        onClick={() => go(i - 1)}
+        className="absolute left-4 top-1/2 hidden h-9 w-9 -translate-y-1/2 rounded-full bg-cream/80 text-wine transition hover:bg-cream md:block"
+      >
+        ←
+      </button>
+      <button
         aria-label="Slide tiếp theo"
-        onClick={() => setI((i + 1) % heroSlides.length)}
-        className="absolute right-4 top-1/2 hidden h-9 w-9 -translate-y-1/2 rounded-full bg-cream/80 text-wine md:block"
+        onClick={() => go(i + 1)}
+        className="absolute right-4 top-1/2 hidden h-9 w-9 -translate-y-1/2 rounded-full bg-cream/80 text-wine transition hover:bg-cream md:block"
       >
         →
       </button>
@@ -51,36 +80,89 @@ export default function Home() {
   return (
     <>
       <Hero />
+
       <section className="bg-cream py-8 text-center">
-        <h2 className="text-3xl uppercase tracking-wide md:text-4xl">Bộ sưu tập nổi bật &amp; đặt mẫu</h2>
+        <Reveal as="h2" className="text-3xl uppercase tracking-wide md:text-4xl">
+          Bộ sưu tập nổi bật &amp; đặt mẫu
+        </Reveal>
       </section>
       <section className="mx-auto max-w-[1280px] px-5 py-8 md:px-10">
         <div className="grid gap-6 sm:grid-cols-3">
-          {items.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+          {items.map((p, n) => (
+            <Reveal key={p.slug} delay={n * 120}>
+              <ProductCard product={p} />
+            </Reveal>
           ))}
         </div>
       </section>
       <div className="bg-cream py-6 text-center">
-        <Link to="/danh-muc" className="text-xs tracking-widest uppercase underline underline-offset-4">
+        <Link
+          to="/danh-muc"
+          className="text-xs tracking-widest uppercase underline underline-offset-4 transition hover:text-gold"
+        >
           Xem thêm
         </Link>
       </div>
-      <section className="bg-cream pb-16 pt-4">
-        <div className="mx-auto max-w-3xl px-5 text-center">
+
+      <section className="bg-cream pt-6 pb-12">
+        <div className="mx-auto max-w-[1280px] px-5 md:px-10">
+          <Reveal as="h2" className="text-center text-3xl uppercase md:text-4xl">Khám phá theo nhu cầu</Reveal>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {groups.map((g, n) => (
+              <Reveal key={g} delay={n * 120}>
+                <Link
+                  to={`/danh-muc?nhom=${encodeURIComponent(g)}`}
+                  className="champagne-card group block h-full rounded-2xl p-6 shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <p className="text-xs tracking-widest text-gold uppercase">
+                    {products.filter((p) => p.group === g).length} set quà
+                  </p>
+                  <h3 className="mt-2 text-3xl">{g}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-wine/80">{groupBlurb[g]}</p>
+                  <span className="mt-4 inline-block text-xs tracking-widest uppercase transition group-hover:translate-x-1">
+                    Xem bộ sưu tập →
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-sand/70 py-14">
+        <div className="mx-auto max-w-[1280px] px-5 md:px-10">
+          <Reveal className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="text-3xl uppercase md:text-4xl">Từ làng nghề đến hộp quà</h2>
+            <Link to="/ve-chung-toi" className="text-xs tracking-widest uppercase underline underline-offset-4 hover:text-gold">
+              Về chúng tôi
+            </Link>
+          </Reveal>
+          <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {approach.map(([t, d], n) => (
+              <Reveal as="li" key={t} delay={n * 100} className="border-t border-wine/40 pt-3">
+                <h3 className="font-body text-sm font-semibold">{t}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-wine/80">{d}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="bg-cream pb-16 pt-14">
+        <Reveal className="mx-auto max-w-3xl px-5 text-center">
           <h2 className="text-3xl md:text-4xl">Quà tặng kể câu chuyện của bạn</h2>
           <p className="mt-3 text-sm text-wine/80">
             Thiết kế hộp quà riêng cho doanh nghiệp hoặc nhận báo giá trong thời gian ngắn nhất.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link to="/tuy-chinh" className="rounded-full bg-wine px-6 py-2 text-xs tracking-widest text-cream uppercase hover:bg-wine-soft">
+            <Link to="/tuy-chinh" className="rounded-full bg-wine px-6 py-2 text-xs tracking-widest text-cream uppercase transition hover:bg-wine-soft">
               Tùy chỉnh hộp quà
             </Link>
-            <Link to="/bao-gia" className="rounded-full border border-wine px-6 py-2 text-xs tracking-widest uppercase hover:bg-wine hover:text-cream">
+            <Link to="/bao-gia" className="rounded-full border border-wine px-6 py-2 text-xs tracking-widest uppercase transition hover:bg-wine hover:text-cream">
               Nhận báo giá
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   )

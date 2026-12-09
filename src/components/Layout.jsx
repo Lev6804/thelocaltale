@@ -19,7 +19,7 @@ function Header() {
     `font-display text-lg transition hover:text-gold ${isActive ? 'text-gold' : 'text-wine'}`
 
   return (
-    <header className="bg-cream">
+    <header className="sticky top-0 z-40 bg-cream/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex max-w-[1280px] items-center justify-between px-5 py-3 md:px-10">
         <Link to="/" aria-label="The Local Tale" className="text-wine">
           <Logo />
@@ -75,10 +75,24 @@ function Header() {
 }
 
 function Footer() {
+  const col = 'text-xs tracking-widest uppercase opacity-80 transition hover:text-gold hover:opacity-100'
   return (
     <footer className="bg-cocoa text-champagne">
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-5 py-8 md:flex-row md:items-center md:justify-between md:px-10">
-        <Logo className="text-gold" />
+      <div className="mx-auto grid max-w-[1280px] gap-8 px-5 py-10 md:grid-cols-[1.2fr_1fr_1.2fr] md:px-10">
+        <div>
+          <Link to="/" aria-label="The Local Tale">
+            <Logo className="text-gold" />
+          </Link>
+          <p className="mt-3 max-w-xs text-xs leading-relaxed opacity-70">
+            Quà tặng doanh nghiệp kể câu chuyện văn hóa và nghề thủ công Việt Nam.
+          </p>
+        </div>
+        <nav aria-label="Liên kết" className="flex flex-col gap-2">
+          <Link to="/danh-muc" className={col}>Danh mục sản phẩm</Link>
+          <Link to="/tuy-chinh" className={col}>Tùy chỉnh hộp quà</Link>
+          <Link to="/bao-gia" className={col}>Nhận báo giá</Link>
+          <Link to="/ve-chung-toi" className={col}>Về chúng tôi</Link>
+        </nav>
         <address className="space-y-1 text-xs not-italic leading-relaxed opacity-80">
           <p>Contact: [số điện thoại]</p>
           <p>Email: [email liên hệ]</p>
@@ -98,7 +112,9 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col bg-wine">
       <Header />
       <main className="flex-1">
-        <Outlet />
+        <div key={pathname} className="page-in">
+          <Outlet />
+        </div>
       </main>
       <Footer />
     </div>

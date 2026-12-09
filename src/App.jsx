@@ -6,6 +6,7 @@ import ProductDetail from './pages/ProductDetail.jsx'
 import Customizer from './pages/Customizer.jsx'
 import Quote from './pages/Quote.jsx'
 import Stories from './pages/Stories.jsx'
+import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
   return (
@@ -17,7 +18,7 @@ export default function App() {
         <Route path="/tuy-chinh" element={<Customizer />} />
         <Route path="/bao-gia" element={<Quote />} />
         <Route path="/ve-chung-toi" element={<Stories />} />
-        <Route path="*" element={<Home />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )
