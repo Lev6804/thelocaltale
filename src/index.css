@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Design tokens lấy từ trang /brand-guidelines trong Figma */
+@theme {
+  --color-wine: #4a171f;
+  --color-wine-soft: #6b2230;
+  --color-gold: #a77b43;
+  --color-champagne: #dcc9a9;
+  --color-sand: #d0b897;
+  --color-cream: #f2ebdd;
+  --color-cocoa: #382a27;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Afacad Flux", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-wine);
+  color: var(--color-wine);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; }
+
+.gold-text {
+  background: linear-gradient(95deg, #7d5a2c 0%, #d9bd8c 45%, #a77b43 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gold-btn {
+  background: linear-gradient(180deg, #c19a62 0%, #a77b43 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.champagne-card {
+  background: linear-gradient(135deg, #e8d9bd 0%, #f6efe0 45%, #d8c3a0 100%);
+}
