@@ -10,9 +10,10 @@ const nav = [
 ]
 
 function Header() {
-  const [open, setOpen] = useState(false)
+  const [openAt, setOpenAt] = useState(null)
   const { pathname } = useLocation()
-  useEffect(() => setOpen(false), [pathname])
+  const open = openAt === pathname
+  const setOpen = (v) => setOpenAt(v ? pathname : null)
 
   const link = ({ isActive }) =>
     `font-display text-lg transition hover:text-gold ${isActive ? 'text-gold' : 'text-wine'}`
@@ -90,7 +91,9 @@ function Footer() {
 
 export default function Layout() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
   return (
     <div className="flex min-h-screen flex-col bg-wine">
       <Header />
