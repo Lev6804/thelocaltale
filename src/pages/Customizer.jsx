@@ -33,14 +33,20 @@ export default function Customizer() {
         <h1 className="text-4xl uppercase md:text-6xl">Thiết kế bộ quà tặng</h1>
         <p className="mt-2 font-display text-lg text-wine/70 md:text-2xl">Tạo ra món quà kể nên câu chuyện của riêng bạn</p>
 
-        <Reveal className="mt-8 rounded-2xl border border-wine/40 bg-[#fffdf9] p-5 md:p-8">
+        <Reveal className="mt-8 rounded-2xl border border-wine/40 bg-[#fffdf9] p-4 md:p-6">
           <h2 className="font-body text-lg font-bold uppercase">Xem trước</h2>
-          <div className="mx-auto mt-4 grid max-w-[1090px] grid-cols-[1.05fr_1fr] gap-3 rounded-2xl bg-[#6b1218] p-3 md:gap-4 md:p-6">
+          <div className="mx-auto mt-4 grid max-w-[640px] grid-cols-[1.05fr_1fr] gap-2 rounded-2xl bg-[#6b1218] p-2 md:gap-3 md:p-4">
             {customPreview.map((src, n) => (
               <div key={n} className={`relative overflow-hidden rounded-2xl ${slotClass[n]}`}>
-                <Img src={src} alt={chosen[n]?.name ?? `Sản phẩm ${n + 1}`} tone="cream" className="h-full w-full" />
+                {chosen[n] ? (
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#e6d5b8] via-[#f3ebdb] to-[#dcc9a9]">
+                    <img src={chosen[n].image} alt={chosen[n].name} className="w-full object-contain" />
+                  </div>
+                ) : (
+                  <Img src={src} alt={`Sản phẩm ${n + 1}`} tone="cream" className="h-full w-full" />
+                )}
                 {chosen[n] && (
-                  <span className="absolute inset-x-2 bottom-2 rounded-full bg-wine/90 px-3 py-1 text-center text-xs text-cream md:text-sm">
+                  <span className="absolute inset-x-2 bottom-2 rounded-full bg-wine/90 px-2 py-0.5 text-center text-[10px] text-cream md:text-xs">
                     {chosen[n].name}
                   </span>
                 )}
