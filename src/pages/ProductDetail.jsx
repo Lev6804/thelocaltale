@@ -1,10 +1,14 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useCart } from '../cart.jsx'
+import { productToCartItem } from '../cartItem.js'
 import { Img, PillButton, ProductCard } from '../components/ui.jsx'
 import { Reveal } from '../components/motion.jsx'
 import { formatVND, products } from '../data.js'
 
 export default function ProductDetail() {
   const { slug } = useParams()
+  const { add } = useCart()
+  const navigate = useNavigate()
   const index = products.findIndex((p) => p.slug === slug)
   const product = products[index]
 
@@ -44,7 +48,17 @@ export default function ProductDetail() {
             <p className="mt-6 font-display text-2xl text-gold">Từ {formatVND(product.price)}</p>
             <p className="text-xs text-wine/60">Giá tham khảo, báo giá theo số lượng và nhu cầu thực tế.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <PillButton to="/bao-gia" state={{ product: product.name }}>Nhận báo giá</PillButton>
+              <PillButton
+                onClick={() => {
+                  add(productToCartItem(product))
+                  navigate('/gio-hang')
+                }}
+              >
+                Buy now
+              </PillButton>
+              <Link to="/bao-gia" state={{ product: product.name }} className="rounded-full border border-wine px-6 py-2 text-sm tracking-widest uppercase transition hover:bg-wine hover:text-cream">
+                Nhận báo giá
+              </Link>
               <Link to="/tuy-chinh" className="rounded-full border border-wine px-6 py-2 text-sm tracking-widest uppercase transition hover:bg-wine hover:text-cream">
                 Tùy chỉnh hộp
               </Link>

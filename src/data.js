@@ -1,3 +1,15 @@
+import opt_tranh_dong_ho from './assets/custom/tranh-dong-ho.jpg'
+import opt_tuong_dong_bac_ninh from './assets/custom/tuong-dong-bac-ninh.jpg'
+import opt_lua_bao_loc from './assets/custom/lua-bao-loc.jpg'
+import opt_tra_suoi_giang from './assets/custom/tra-suoi-giang.jpg'
+import opt_banh_pia_soc_trang from './assets/custom/banh-pia-soc-trang.jpg'
+import opt_hat_ca_phe_cau_dat from './assets/custom/hat-ca-phe-cau-dat.jpg'
+import opt_tranh_son_mai_ha_thai from './assets/custom/tranh-son-mai-ha-thai.jpg'
+import opt_den_long_hoi_an from './assets/custom/den-long-hoi-an.jpg'
+import opt_roi_nuoc_thai_binh from './assets/custom/roi-nuoc-thai-binh.jpg'
+import opt_preview_1 from './assets/custom/preview-1.jpg'
+import opt_preview_2 from './assets/custom/preview-2.jpg'
+import opt_preview_3 from './assets/custom/preview-3.jpg'
 import img_0 from './assets/products/tet-dinh-mui.jpg'
 import img_1 from './assets/products/trung-thu.jpg'
 import img_2 from './assets/products/tay-bac.jpg'
@@ -18,15 +30,15 @@ import heroStories from './assets/hero/stories.jpg'
 export const groups = ['Dịp lễ', 'Vùng miền', 'Doanh nghiệp']
 
 export const products = [
-  { slug: 'tet-dinh-mui', name: 'Set quà Tết Đinh Mùi', group: 'Dịp lễ', price: 1250000, image: img_0, blurb: 'Hộp quà Tết với họa tiết dê vàng, trà và mứt truyền thống.' },
-  { slug: 'trung-thu', name: 'Set quà Trung Thu', group: 'Dịp lễ', price: 980000, image: img_1, blurb: 'Bánh trung thu thủ công cùng bộ trà thưởng nguyệt.' },
-  { slug: 'tay-bac', name: 'Set quà Tây Bắc', group: 'Vùng miền', price: 1100000, image: img_2, blurb: 'Đặc sản núi rừng Tây Bắc: trà shan tuyết, mật ong, thảo quả.' },
-  { slug: 'co-do-hue', name: 'Set quà Cố Đô Huế', group: 'Vùng miền', price: 1180000, image: img_3, blurb: 'Mứt gừng, trà sen và nét tinh tế của ẩm thực cung đình Huế.' },
-  { slug: 'thanh-lap', name: 'Set quà Thành Lập', group: 'Doanh nghiệp', price: 1420000, image: img_4, blurb: 'Quà tri ân dành cho lễ kỷ niệm thành lập doanh nghiệp.' },
-  { slug: 'bac-bo', name: 'Set quà Bắc Bộ', group: 'Vùng miền', price: 1050000, image: img_5, blurb: 'Hương vị đồng bằng Bắc Bộ: trà sen Tây Hồ, kẹo lạc, gốm Bát Tràng.' },
-  { slug: '8-3', name: 'Set quà 8/3', group: 'Dịp lễ', price: 890000, image: img_6, blurb: 'Món quà nhẹ nhàng gửi tặng phái đẹp ngày Quốc tế Phụ nữ.' },
-  { slug: 'nam-bo', name: 'Set quà Nam Bộ', group: 'Vùng miền', price: 1080000, image: img_7, blurb: 'Kẹo dừa Bến Tre, hạt điều và hương vị miền Tây sông nước.' },
-  { slug: '20-10', name: 'Set quà 20/10', group: 'Dịp lễ', price: 920000, image: img_8, blurb: 'Lời tri ân ngày Phụ nữ Việt Nam trong hộp quà tinh tế.' },
+  { slug: 'tet-dinh-mui', name: 'Set quà Tết Đinh Mùi', tiers: ['Lụa tơ tằm Vạn Phúc', 'Hạt điều rang Lộ Bình Phước', 'Tượng linh vật con giáp'], group: 'Dịp lễ', price: 600000, image: img_0, blurb: 'Hộp quà Tết với họa tiết dê vàng, trà và mứt truyền thống.' },
+  { slug: 'trung-thu', name: 'Set quà Trung Thu', group: 'Dịp lễ', price: 550000, image: img_1, blurb: 'Bánh trung thu thủ công cùng bộ trà thưởng nguyệt.' },
+  { slug: 'tay-bac', name: 'Set quà Tây Bắc', group: 'Vùng miền', price: 520000, image: img_2, blurb: 'Đặc sản núi rừng Tây Bắc: trà shan tuyết, mật ong, thảo quả.' },
+  { slug: 'co-do-hue', name: 'Set quà Cố Đô Huế', tiers: ['Gốm sứ Bát Tràng', 'Bánh đậu xanh Hải Dương', 'Tranh Đông Hồ'], group: 'Vùng miền', price: 450000, image: img_3, blurb: 'Mứt gừng, trà sen và nét tinh tế của ẩm thực cung đình Huế.' },
+  { slug: 'thanh-lap', name: 'Set quà Thành Lập', group: 'Doanh nghiệp', price: 650000, image: img_4, blurb: 'Quà tri ân dành cho lễ kỷ niệm thành lập doanh nghiệp.' },
+  { slug: 'bac-bo', name: 'Set quà Bắc Bộ', group: 'Vùng miền', price: 480000, image: img_5, blurb: 'Hương vị đồng bằng Bắc Bộ: trà sen Tây Hồ, kẹo lạc, gốm Bát Tràng.' },
+  { slug: '8-3', name: 'Set quà 8/3', group: 'Dịp lễ', price: 420000, image: img_6, blurb: 'Món quà nhẹ nhàng gửi tặng phái đẹp ngày Quốc tế Phụ nữ.' },
+  { slug: 'nam-bo', name: 'Set quà Nam Bộ', group: 'Vùng miền', price: 500000, image: img_7, blurb: 'Kẹo dừa Bến Tre, hạt điều và hương vị miền Tây sông nước.' },
+  { slug: '20-10', name: 'Set quà 20/10', group: 'Dịp lễ', price: 430000, image: img_8, blurb: 'Lời tri ân ngày Phụ nữ Việt Nam trong hộp quà tinh tế.' },
 ]
 
 export const approach = [
@@ -63,31 +75,29 @@ export const contact = {
   address: '15 đường D5, phường Thạnh Mỹ Tây, Bình Thạnh, TP.HCM',
 }
 
-// Dữ liệu mẫu cho trang tùy chỉnh. Thay bằng sản phẩm và giá thật.
+// Tên lựa chọn theo thiết kế Figma. Giá chưa có trong thiết kế nên là giá mẫu, thay bằng giá thật.
 export const customLayers = [
-  { id: 1, title: 'Choose your first gift' },
-  { id: 2, title: 'Choose your second gift' },
-  { id: 3, title: 'Choose your third gift' },
+  { id: 1, title: 'Sản phẩm 1' },
+  { id: 2, title: 'Sản phẩm 2' },
+  { id: 3, title: 'Sản phẩm 3' },
 ]
 export const customOptions = {
   1: [
-    { id: '1a', name: 'Trà sen Tây Hồ', price: 450000 },
-    { id: '1b', name: 'Trà shan tuyết', price: 520000 },
-    { id: '1c', name: 'Cà phê rang xay', price: 380000 },
-    { id: '1d', name: 'Mật ong rừng', price: 420000 },
+    { id: '1a', name: 'Tranh Đông Hồ', price: 180000, image: opt_tranh_dong_ho },
+    { id: '1b', name: 'Tượng đồng Bắc Ninh', price: 260000, image: opt_tuong_dong_bac_ninh },
+    { id: '1c', name: 'Lụa Bảo Lộc', price: 220000, image: opt_lua_bao_loc },
   ],
   2: [
-    { id: '2a', name: 'Bánh trung thu thủ công', price: 350000 },
-    { id: '2b', name: 'Mứt gừng Huế', price: 280000 },
-    { id: '2c', name: 'Hạt điều rang muối', price: 300000 },
-    { id: '2d', name: 'Kẹo dừa Bến Tre', price: 220000 },
+    { id: '2a', name: 'Trà Suối Giàng', price: 150000, image: opt_tra_suoi_giang },
+    { id: '2b', name: 'Bánh pía Sóc Trăng', price: 120000, image: opt_banh_pia_soc_trang },
+    { id: '2c', name: 'Hạt cà phê Cầu Đất', price: 130000, image: opt_hat_ca_phe_cau_dat },
   ],
   3: [
-    { id: '3a', name: 'Bộ ấm trà gốm', price: 690000 },
-    { id: '3b', name: 'Khay tre đan', price: 320000 },
-    { id: '3c', name: 'Nến thơm thủ công', price: 260000 },
-    { id: '3d', name: 'Khăn lụa Hà Đông', price: 480000 },
+    { id: '3a', name: 'Tranh sơn mài Hạ Thái', price: 280000, image: opt_tranh_son_mai_ha_thai },
+    { id: '3b', name: 'Đèn lồng Hội An', price: 140000, image: opt_den_long_hoi_an },
+    { id: '3c', name: 'Rối nước Thái Bình', price: 160000, image: opt_roi_nuoc_thai_binh },
   ],
 }
+export const customPreview = [opt_preview_1, opt_preview_2, opt_preview_3]
 
 export const formatVND = (n) => n.toLocaleString('vi-VN') + ' VND'

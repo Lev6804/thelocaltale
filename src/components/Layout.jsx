@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { Logo } from './ui.jsx'
 import { contact } from '../data.js'
+import { useCart } from '../cart.jsx'
 
 const nav = [
   { to: '/', label: 'Trang chủ' },
@@ -11,6 +12,7 @@ const nav = [
 ]
 
 function Header() {
+  const { count } = useCart()
   const [openAt, setOpenAt] = useState(null)
   const { pathname } = useLocation()
   const open = openAt === pathname
@@ -32,12 +34,17 @@ function Header() {
               {n.label}
             </NavLink>
           ))}
-          <Link to="/danh-muc" aria-label="Giỏ hàng" className="text-wine">
+          <Link to="/gio-hang" aria-label={`Giỏ hàng, ${count} sản phẩm`} className="relative text-wine">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M3 4h2l2.4 11h10.2L20 7H6" />
               <circle cx="9" cy="19.5" r="1.4" />
               <circle cx="17" cy="19.5" r="1.4" />
             </svg>
+            {count > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-wine px-1 text-[10px] text-cream">
+                {count}
+              </span>
+            )}
           </Link>
           <Link
             to="/tuy-chinh"

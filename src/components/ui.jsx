@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useCart } from '../cart.jsx'
+import { productToCartItem } from '../cartItem.js'
 
 // Khung giữ chỗ khi chưa có ảnh. Truyền `src` để hiển thị ảnh thật.
 export function Img({ src, alt = '', className = '', tone = 'wine' }) {
@@ -45,6 +47,12 @@ export function PillButton({ to, children, className = '', ...rest }) {
 }
 
 export function ProductCard({ product }) {
+  const { add } = useCart()
+  const navigate = useNavigate()
+  const buy = () => {
+    add(productToCartItem(product))
+    navigate('/gio-hang')
+  }
   return (
     <article className="group">
       <Link to={`/danh-muc/${product.slug}`} className="block overflow-hidden">
@@ -57,13 +65,19 @@ export function ProductCard({ product }) {
       <div className="mt-2 flex items-center justify-between gap-2 text-cream">
         <h3 className="font-body text-xs tracking-wider uppercase md:text-sm">{product.name}</h3>
         <span className="flex shrink-0 items-center gap-2">
-          <Link
-            to={`/danh-muc/${product.slug}`}
-            className="rounded-full bg-cream px-3 py-0.5 text-[10px] tracking-wider text-wine uppercase"
+          <button
+            onClick={buy}
+            className="rounded-full bg-cream px-3 py-0.5 text-[10px] tracking-wider text-wine uppercase transition hover:bg-champagne"
           >
             Buy now
-          </Link>
-          <span className="text-lg leading-none">+</span>
+          </button>
+          <button
+            aria-label={`Thêm ${product.name} vào giỏ`}
+            onClick={() => add(productToCartItem(product))}
+            className="text-lg leading-none transition hover:text-gold"
+          >
+            +
+          </button>
         </span>
       </div>
     </article>

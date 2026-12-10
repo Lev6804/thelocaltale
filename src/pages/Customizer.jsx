@@ -1,109 +1,121 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Img } from '../components/ui.jsx'
-import { customLayers, customOptions, formatVND } from '../data.js'
+import { Reveal } from '../components/motion.jsx'
+import { useCart } from '../cart.jsx'
+import { customLayers, customOptions, customPreview, formatVND } from '../data.js'
+
+const slotClass = ['row-span-2 aspect-[519/909]', 'aspect-[495/444]', 'aspect-[495/443]']
 
 export default function Customizer() {
   const navigate = useNavigate()
+  const { add } = useCart()
   const [picked, setPicked] = useState({})
 
   const chosen = customLayers.map((l) => customOptions[l.id].find((o) => o.id === picked[l.id]))
   const total = useMemo(() => chosen.reduce((s, o) => s + (o?.price ?? 0), 0), [chosen])
   const complete = chosen.every(Boolean)
 
-  const finish = () =>
-    navigate('/bao-gia', {
-      state: { product: 'Hộp quà tùy chỉnh: ' + chosen.map((o) => o.name).join(' + ') },
+  const finish = () => {
+    add({
+      key: 'custom:' + chosen.map((o) => o.id).join('-'),
+      name: 'Hộp quà tùy chỉnh',
+      image: chosen[0].image,
+      lines: chosen.map((o, n) => `Tầng ${n + 1}: ${o.name}`),
+      price: total,
     })
+    navigate('/gio-hang')
+  }
 
   return (
     <section className="bg-cream">
       <div className="mx-auto max-w-[1280px] px-5 py-10 md:px-10">
-        <h1 className="text-4xl md:text-5xl">Customize Your Gift Box</h1>
-        <p className="mt-1 font-display text-lg text-wine/70">Create a gift that tells your own story</p>
+        <h1 className="text-4xl uppercase md:text-6xl">Thiết kế bộ quà tặng</h1>
+        <p className="mt-2 font-display text-lg text-wine/70 md:text-2xl">Tạo ra món quà kể nên câu chuyện của riêng bạn</p>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[320px_1fr]">
-          <aside className="space-y-6 lg:sticky lg:top-4 lg:self-start">
-            <div className="rounded-lg border border-wine/60 p-4">
-              <h2 className="font-body text-[11px] tracking-widest uppercase">Your gift preview</h2>
-              <div className="mt-3 grid grid-cols-[1.2fr_1fr] gap-2 rounded bg-wine p-3">
-                {chosen.map((o, n) => (
-                  <div
-                    key={n}
-                    className={`rounded bg-cream p-2 text-center text-[11px] ${n === 0 ? 'row-span-2' : ''}`}
-                  >
-                    <span className="mb-1 inline-block rounded bg-champagne px-1.5 text-[10px]">Layer {n + 1}</span>
-                    <Img alt="" tone="cream" className="aspect-square w-full rounded border border-wine/30" />
-                    <p className="mt-1">{o ? o.name : 'Chưa chọn'}</p>
-                    <p className="text-gold">{o ? formatVND(o.price) : 'Giá'}</p>
-                  </div>
-                ))}
+        <Reveal className="mt-8 rounded-2xl border border-wine/40 bg-[#fffdf9] p-5 md:p-8">
+          <h2 className="font-body text-lg font-bold uppercase">Xem trước</h2>
+          <div className="mx-auto mt-4 grid max-w-[1090px] grid-cols-[1.05fr_1fr] gap-3 rounded-2xl bg-[#6b1218] p-3 md:gap-4 md:p-6">
+            {customPreview.map((src, n) => (
+              <div key={n} className={`relative overflow-hidden rounded-2xl ${slotClass[n]}`}>
+                <Img src={src} alt={chosen[n]?.name ?? `Sản phẩm ${n + 1}`} tone="cream" className="h-full w-full" />
+                {chosen[n] && (
+                  <span className="absolute inset-x-2 bottom-2 rounded-full bg-wine/90 px-3 py-1 text-center text-xs text-cream md:text-sm">
+                    {chosen[n].name}
+                  </span>
+                )}
               </div>
-            </div>
+            ))}
+          </div>
+        </Reveal>
 
-            <div className="rounded-lg border border-wine/60 p-4">
-              <h2 className="font-body text-[11px] tracking-widest uppercase">Summary &amp; valuation</h2>
-              <p className="mt-1 font-display text-lg">Your Custom Gift Box Break Down</p>
-              <ul className="mt-3 space-y-2 text-sm">
-                {chosen.map((o, n) => (
-                  <li key={n} className="flex justify-between gap-2 border-b border-wine/15 pb-1">
-                    <span>Layer 0{n + 1}: {o ? o.name : '—'}</span>
-                    <span>{o ? formatVND(o.price) : ''}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-[11px] tracking-widest uppercase">Estimated total price</p>
-              <p className="font-display text-2xl text-wine-soft">{formatVND(total)}</p>
-              <div className="mt-4 flex gap-2">
-                <button
-                  onClick={() => setPicked({})}
-                  className="rounded border border-wine/50 px-3 py-1 text-[11px] tracking-wider uppercase hover:bg-wine/10"
-                >
-                  Reset selection
-                </button>
-                <button
-                  disabled={!complete}
-                  onClick={finish}
-                  className="rounded bg-wine px-3 py-1 text-[11px] tracking-wider text-cream uppercase hover:bg-wine-soft disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  Finish customizing
-                </button>
-              </div>
-            </div>
-          </aside>
-
-          <div className="space-y-6">
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+          <div className="space-y-5">
             {customLayers.map((layer) => (
-              <fieldset key={layer.id} className="rounded-lg border border-wine/60 p-4">
+              <Reveal as="fieldset" key={layer.id} className="rounded-2xl border border-wine/40 bg-[#fffdf9] p-5">
                 <legend className="sr-only">{layer.title}</legend>
-                <div className="mb-3 flex items-center gap-3">
-                  <span className="rounded-full bg-wine px-3 py-0.5 text-[11px] text-cream">Layer {layer.id}</span>
-                  <h2 className="text-2xl">{layer.title}</h2>
-                </div>
-                <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                <h3 className="inline-block rounded-full bg-wine px-5 py-1 font-body text-sm font-bold text-cream uppercase">
+                  {layer.title}
+                </h3>
+                <div className="mt-4 grid grid-cols-3 gap-3 md:gap-4">
                   {customOptions[layer.id].map((o) => {
                     const active = picked[layer.id] === o.id
                     return (
-                      <div key={o.id} className={`rounded p-2 ${active ? 'bg-champagne ring-2 ring-wine' : 'bg-cream'}`}>
-                        <Img alt={o.name} tone="cream" className="aspect-square w-full rounded" />
-                        <p className="mt-2 border-t border-wine/40 pt-1 text-sm">{o.name}</p>
-                        <div className="mt-1 flex items-center justify-between text-xs">
-                          <span>{formatVND(o.price)}</span>
-                          <button
-                            onClick={() => setPicked({ ...picked, [layer.id]: o.id })}
-                            aria-pressed={active}
-                            className="rounded bg-wine/80 px-2 py-0.5 text-[10px] text-cream hover:bg-wine"
-                          >
-                            {active ? 'Đã chọn' : 'Select'}
-                          </button>
-                        </div>
-                      </div>
+                      <button
+                        key={o.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setPicked({ ...picked, [layer.id]: o.id })}
+                        className={`rounded-2xl p-2 text-left transition ${active ? 'bg-champagne ring-2 ring-wine' : 'bg-[#f3eee6] hover:bg-champagne/50'}`}
+                      >
+                        <Img src={o.image} alt="" tone="cream" className="aspect-[159/92] w-full rounded" />
+                        <p className="mt-2 border-b border-wine/70 pb-2 font-body text-xs font-bold md:text-sm">{o.name}</p>
+                        <p className="mt-4 font-body text-xs font-bold md:text-sm">{formatVND(o.price)}</p>
+                      </button>
                     )
                   })}
                 </div>
-              </fieldset>
+              </Reveal>
             ))}
           </div>
+
+          <Reveal as="aside" className="h-fit rounded-2xl border border-wine/40 bg-[#fffdf9] p-5 lg:sticky lg:top-24">
+            <h2 className="font-body text-lg font-bold uppercase">Thông tin sản phẩm</h2>
+            <ul className="mt-4 space-y-5">
+              {chosen.map((o, n) => (
+                <li key={n} className="grid grid-cols-[110px_1fr] items-center gap-4">
+                  <Img src={o?.image} alt={o?.name ?? ''} tone="cream" className="aspect-square w-full rounded-xl bg-[#f3eee6]" />
+                  <div className="text-sm font-bold">
+                    <p>Sản phẩm {n + 1}</p>
+                    <p className="mt-1 flex justify-between gap-2 font-normal">
+                      <span>{o ? o.name : 'Tên sản phẩm…'}</span>
+                      <span className="shrink-0">{o ? formatVND(o.price) : 'Giá'}</span>
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 font-display text-lg uppercase">Thành tiền</p>
+            <p className="font-body text-2xl font-bold text-wine-soft md:text-3xl">{formatVND(total)}</p>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setPicked({})}
+                className="rounded-full border border-wine bg-white py-2.5 text-sm font-bold uppercase transition hover:bg-wine/10"
+              >
+                Đặt lại
+              </button>
+              <button
+                type="button"
+                disabled={!complete}
+                onClick={finish}
+                className="rounded-full bg-wine py-2.5 text-sm font-bold text-cream uppercase transition hover:bg-wine-soft disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Hoàn thành
+              </button>
+            </div>
+            {!complete && <p className="mt-2 text-xs text-wine/60">Chọn đủ 3 sản phẩm để hoàn thành.</p>}
+          </Reveal>
         </div>
       </div>
     </section>
