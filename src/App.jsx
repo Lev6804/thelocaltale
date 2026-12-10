@@ -6,6 +6,7 @@ import ProductDetail from './pages/ProductDetail.jsx'
 import Customizer from './pages/Customizer.jsx'
 import Quote from './pages/Quote.jsx'
 import Stories from './pages/Stories.jsx'
+import StoryPassport from './pages/StoryPassport.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Cart from './pages/Cart.jsx'
 import Checkout from './pages/Checkout.jsx'
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/danh-muc/:slug" element={<ProductDetail />} />
         <Route path="/tuy-chinh" element={<Customizer />} />
         <Route path="/bao-gia" element={<Quote />} />
+        <Route path="/story-passport" element={<StoryPassport />} />
         <Route path="/ve-chung-toi" element={<Stories />} />
         <Route path="/gio-hang" element={<Cart />} />
         <Route path="/thanh-toan" element={<Checkout />} />
