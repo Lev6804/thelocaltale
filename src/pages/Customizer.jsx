@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Img } from '../components/ui.jsx'
 import { Reveal } from '../components/motion.jsx'
+import defaultBox from '../assets/custom/default-box.jpg'
 import { useCart } from '../cart.jsx'
 import { customLayers, customOptions, customPreview, formatVND } from '../data.js'
 
@@ -20,7 +21,7 @@ export default function Customizer() {
     add({
       key: 'custom:' + chosen.map((o) => o.id).join('-'),
       name: 'Hộp quà tùy chỉnh',
-      image: chosen[0].image,
+      image: defaultBox,
       lines: chosen.map((o, n) => `Tầng ${n + 1}: ${o.name}`),
       price: total,
     })

@@ -3,8 +3,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Img } from '../components/ui.jsx'
 import { useCart } from '../cart.jsx'
 import { formatVND } from '../data.js'
+import napasLogo from '../assets/brand/napas.png'
+import visaLogo from '../assets/brand/visa.png'
 
 const methods = ['Napas', 'Visa', 'Mobile Banking']
+const logos = { Napas: napasLogo, Visa: visaLogo }
 const field =
   'w-full rounded-xl bg-cream px-4 py-3 text-sm text-wine shadow-inner outline-none placeholder:text-wine/40 focus:ring-2 focus:ring-gold'
 
@@ -77,15 +80,15 @@ export default function Checkout() {
 
         <fieldset className="mt-6 rounded-3xl bg-cream/90 p-5 shadow-md">
           <legend className="sr-only">Phương thức thanh toán</legend>
-          <h2 className="text-center font-body text-sm font-bold tracking-wider uppercase">Phương thức thanh toán</h2>
+          <h2 className="text-center font-body text-base font-bold tracking-wide text-wine uppercase">Phương thức thanh toán</h2>
           <div className="mt-4 grid grid-cols-3 gap-3">
             {methods.map((m) => (
               <label
                 key={m}
-                className={`flex h-20 cursor-pointer items-center justify-center rounded-xl border text-center font-display text-lg uppercase transition ${method === m ? 'border-wine bg-champagne ring-2 ring-wine' : 'border-wine/30 bg-cream hover:bg-champagne/60'}`}
+                className={`flex h-28 cursor-pointer items-center justify-center rounded-xl bg-[#f4ece0] px-4 text-center font-display text-xl leading-tight uppercase shadow-md transition md:h-32 ${method === m ? 'ring-2 ring-wine' : 'hover:shadow-lg'}`}
               >
                 <input type="radio" name="method" value={m} checked={method === m} onChange={() => setMethod(m)} className="sr-only" />
-                {m}
+                {logos[m] ? <img src={logos[m]} alt={m} className="max-h-10 w-auto max-w-[80%] md:max-h-12" /> : m}
               </label>
             ))}
           </div>
