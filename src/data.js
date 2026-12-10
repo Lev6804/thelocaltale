@@ -1,3 +1,10 @@
+import img_tn from './assets/products/tay-nguyen.jpg'
+import art_1 from './assets/artisans/tran-nam-tuoc.jpg'
+import art_2 from './assets/artisans/ha-thi-vinh.jpg'
+import art_3 from './assets/artisans/nguyen-van-trung.jpg'
+import art_4 from './assets/artisans/ha-ba-dinh.jpg'
+import art_5 from './assets/artisans/nguyen-van-chung.jpg'
+import art_6 from './assets/artisans/nguyen-van-loi.jpg'
 import opt_tranh_dong_ho from './assets/custom/tranh-dong-ho.jpg'
 import opt_tuong_dong_bac_ninh from './assets/custom/tuong-dong-bac-ninh.jpg'
 import opt_lua_bao_loc from './assets/custom/lua-bao-loc.jpg'
@@ -32,6 +39,7 @@ export const groups = ['Dịp lễ', 'Vùng miền', 'Doanh nghiệp']
 export const products = [
   { slug: 'tet-dinh-mui', name: 'Set quà Tết Đinh Mùi', tiers: ['Lụa tơ tằm Vạn Phúc', 'Hạt điều rang Lộ Bình Phước', 'Tượng linh vật con giáp'], group: 'Dịp lễ', price: 600000, image: img_0, blurb: 'Hộp quà Tết với họa tiết dê vàng, trà và mứt truyền thống.' },
   { slug: 'trung-thu', name: 'Set quà Trung Thu', group: 'Dịp lễ', price: 550000, image: img_1, blurb: 'Bánh trung thu thủ công cùng bộ trà thưởng nguyệt.' },
+  { slug: 'tay-nguyen', name: 'Set quà Tây Nguyên', group: 'Vùng miền', price: 540000, image: img_tn, blurb: 'Cà phê Tây Nguyên, phin gốm và nét hoang sơ của đại ngàn cao nguyên.' },
   { slug: 'tay-bac', name: 'Set quà Tây Bắc', group: 'Vùng miền', price: 520000, image: img_2, blurb: 'Đặc sản núi rừng Tây Bắc: trà shan tuyết, mật ong, thảo quả.' },
   { slug: 'co-do-hue', name: 'Set quà Cố Đô Huế', tiers: ['Gốm sứ Bát Tràng', 'Bánh đậu xanh Hải Dương', 'Tranh Đông Hồ'], group: 'Vùng miền', price: 450000, image: img_3, blurb: 'Mứt gừng, trà sen và nét tinh tế của ẩm thực cung đình Huế.' },
   { slug: 'thanh-lap', name: 'Set quà Thành Lập', group: 'Doanh nghiệp', price: 650000, image: img_4, blurb: 'Quà tri ân dành cho lễ kỷ niệm thành lập doanh nghiệp.' },
@@ -42,10 +50,19 @@ export const products = [
 ]
 
 export const approach = [
-  ['01. Làng nghề & thủ công', 'Hợp tác trực tiếp với nghệ nhân và làng nghề địa phương.'],
-  ['02. Tuyển chọn đặc sản', 'Chọn lọc nguyên liệu và đặc sản theo vùng miền.'],
-  ['03. Cá nhân hóa quà tặng', 'Thiết kế hộp quà theo thương hiệu và nhu cầu riêng.'],
-  ['04. Hoàn thiện tinh tế', 'Đóng gói và trao tay trọn vẹn cảm xúc.'],
+  ['01. Lắng nghe và thấu hiểu', 'Bắt đầu từ dịp tặng quà, người nhận, ngân sách và thông điệp bạn muốn gửi gắm.'],
+  ['02. Tuyển chọn tinh tế', 'Khám phá những đặc sản vùng miền và sản phẩm thủ công phù hợp với nhu cầu của bạn.'],
+  ['03. Cá nhân hoá quà tặng', 'Kết hợp sản phẩm, bao bì và câu chuyện thương hiệu để tạo nên món quà mang dấu ấn riêng.'],
+  ['04. Hoàn thiện và kết nối', 'Phối hợp hoàn thiện đơn hàng, đảm bảo từng chi tiết đáp ứng nhu cầu doanh nghiệp.'],
+]
+
+export const artisans = [
+  { name: 'Ông TRẦN NAM TƯỚC', craft: 'Nghệ nhân gốm sứ', image: art_1 },
+  { name: 'Bà HÀ THỊ VỊNH', craft: 'Nghệ nhân gốm sứ', image: art_2 },
+  { name: 'Ông NGUYỄN VĂN TRUNG', craft: 'Nghệ nhân đan mây tre', image: art_3 },
+  { name: 'Ông HÀ BÁ ĐỊNH', craft: 'Nghệ nhân gốm cổ Chu Đậu', image: art_4 },
+  { name: 'Ông NGUYỄN VĂN CHUNG', craft: 'Nghệ nhân đan mây tre', image: art_5 },
+  { name: 'Ông NGUYỄN VĂN LỢI', craft: 'Nghệ nhân gốm men Raku', image: art_6 },
 ]
 
 export const featured = ['tet-dinh-mui', 'trung-thu', 'co-do-hue']

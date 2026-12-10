@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Img, ProductCard } from '../components/ui.jsx'
 import { Reveal } from '../components/motion.jsx'
-import { approach, featured, groups, heroSlides, products } from '../data.js'
+import { approach, artisans, featured, groups, heroSlides, products } from '../data.js'
 
 const groupBlurb = {
   'Dịp lễ': 'Tết, Trung Thu, 8/3, 20/10 và mọi dịp trao gửi yêu thương.',
@@ -104,7 +104,24 @@ export default function Home() {
         </Link>
       </div>
 
-      <section className="bg-cream pt-6 pb-12">
+      <section className="bg-wine py-8 text-center">
+        <Reveal as="h2" className="gold-text text-3xl uppercase md:text-5xl">Các nghệ nhân ưu tú và làng nghề</Reveal>
+      </section>
+      <section className="bg-cream py-12">
+        <div className="mx-auto grid max-w-[1100px] gap-8 px-5 sm:grid-cols-2 md:px-10 lg:grid-cols-3">
+          {artisans.map((a, n) => (
+            <Reveal as="figure" key={a.name} delay={(n % 3) * 120} className="m-0 overflow-hidden rounded-sm bg-wine shadow-md">
+              <Img src={a.image} alt={`${a.name}, ${a.craft}`} tone="cream" className="aspect-[317/411] w-full" />
+              <figcaption className="px-3 py-3 text-center text-cream">
+                <p className="font-display text-xl md:text-2xl">{a.name}</p>
+                <p className="text-sm opacity-85">{a.craft}</p>
+              </figcaption>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-cream pt-12 pb-12">
         <div className="mx-auto max-w-[1280px] px-5 md:px-10">
           <Reveal as="h2" className="text-center text-3xl uppercase md:text-4xl">Khám phá theo nhu cầu</Reveal>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -132,7 +149,7 @@ export default function Home() {
       <section className="bg-sand/70 py-14">
         <div className="mx-auto max-w-[1280px] px-5 md:px-10">
           <Reveal className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="text-3xl uppercase md:text-4xl">Từ làng nghề đến hộp quà</h2>
+            <h2 className="text-3xl uppercase md:text-4xl">Cách chúng tôi đồng hành</h2>
             <Link to="/ve-chung-toi" className="text-xs tracking-widest uppercase underline underline-offset-4 hover:text-gold">
               Về chúng tôi
             </Link>

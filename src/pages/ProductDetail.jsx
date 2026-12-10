@@ -3,6 +3,7 @@ import { useCart } from '../cart.jsx'
 import { productToCartItem } from '../cartItem.js'
 import { Img, PillButton, ProductCard } from '../components/ui.jsx'
 import { Reveal } from '../components/motion.jsx'
+import GiftReveal from '../components/GiftReveal.jsx'
 import { formatVND, products } from '../data.js'
 
 export default function ProductDetail() {
@@ -66,6 +67,35 @@ export default function ProductDetail() {
             <div className="mt-8 flex justify-between gap-4 border-t border-wine/20 pt-4 text-xs tracking-wider uppercase">
               <Link to={`/danh-muc/${prev.slug}`} className="hover:text-gold">← {prev.name}</Link>
               <Link to={`/danh-muc/${next.slug}`} className="text-right hover:text-gold">{next.name} →</Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-wine">
+        <div className="mx-auto max-w-[1280px] px-5 py-12 md:px-10">
+          <GiftReveal />
+          <Reveal className="mx-auto mt-6 max-w-[1170px] rounded-[2.5rem] border border-gold/60 px-5 py-8 text-center md:px-10">
+            <h2 className="champagne-card mx-auto w-fit rounded-full px-6 py-2 font-display text-xl tracking-wide uppercase shadow-lg md:px-10 md:text-4xl">
+              Discover your Story Passport
+            </h2>
+            <p className="mt-3 font-display text-base text-champagne/80 italic md:text-xl">Your Story, Thoughtfully Gifted</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-4">
+              <button
+                onClick={() => {
+                  add(productToCartItem(product))
+                  navigate('/gio-hang')
+                }}
+                className="champagne-card min-w-48 rounded-full px-8 py-3 font-body text-lg font-bold tracking-wide uppercase shadow-lg transition hover:brightness-105 md:min-w-72 md:text-2xl"
+              >
+                Buy now
+              </button>
+              <Link
+                to="/tuy-chinh"
+                className="champagne-card min-w-48 rounded-full px-8 py-3 font-body text-lg font-bold tracking-wide uppercase shadow-lg transition hover:brightness-105 md:min-w-72 md:text-2xl"
+              >
+                Customise your giftset
+              </Link>
             </div>
           </Reveal>
         </div>
