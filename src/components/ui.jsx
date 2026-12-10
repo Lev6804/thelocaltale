@@ -1,3 +1,4 @@
+import logoImg from '../assets/brand/logo.png'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../cart.jsx'
 import { productToCartItem } from '../cartItem.js'
@@ -20,17 +21,7 @@ export function Img({ src, alt = '', className = '', tone = 'wine' }) {
 }
 
 export function Logo({ className = '' }) {
-  return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M24 10c-3-6-10-6-10-2s7 4 10 2zm0 0c3-6 10-6 10-2s-7 4-10 2z" />
-        <path d="M14 18h20M24 12v28M16 40V22M32 40V22M12 40h24" />
-      </svg>
-      <span className="font-display text-xl tracking-wide leading-none">
-        THE LOCAL TALE
-      </span>
-    </span>
-  )
+  return <img src={logoImg} alt="The Local Tale" className={`h-14 w-auto ${className}`} />
 }
 
 export function PillButton({ to, children, className = '', ...rest }) {

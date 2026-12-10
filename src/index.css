@@ -1,15 +1,21 @@
 @import "tailwindcss";
 
 /* Design tokens lấy từ trang /brand-guidelines trong Figma */
+@font-face {
+  font-family: "MRCH NewYork";
+  src: url("./assets/fonts/MRCH-NewYork.ttf") format("truetype");
+  font-display: swap;
+}
+
 @theme {
   --color-wine: #4a171f;
-  --color-wine-soft: #6b2230;
+  --color-wine-soft: #6b232d;
   --color-gold: #a77b43;
   --color-champagne: #dcc9a9;
   --color-sand: #d0b897;
-  --color-cream: #f2ebdd;
-  --color-cocoa: #382a27;
-  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --color-cream: #f0e9dc;
+  --color-cocoa: #362a27;
+  --font-display: "MRCH NewYork", "Times New Roman", serif;
   --font-body: "Afacad Flux", system-ui, sans-serif;
 }
 
