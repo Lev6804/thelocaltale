@@ -25,7 +25,7 @@ function Header() {
     <header className="sticky top-0 z-40 bg-cream/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex max-w-[1280px] items-center justify-between px-5 py-3 md:px-10">
         <Link to="/" aria-label="The Local Tale" className="text-wine">
-          <Logo />
+          <Logo dark />
         </Link>
 
         <nav className="hidden items-center gap-10 md:flex">

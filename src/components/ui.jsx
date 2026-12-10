@@ -1,4 +1,5 @@
 import logoImg from '../assets/brand/logo.png'
+import logoWine from '../assets/brand/logo-wine.png'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../cart.jsx'
 import { productToCartItem } from '../cartItem.js'
@@ -20,8 +21,8 @@ export function Img({ src, alt = '', className = '', tone = 'wine' }) {
   )
 }
 
-export function Logo({ className = '' }) {
-  return <img src={logoImg} alt="The Local Tale" className={`h-14 w-auto ${className}`} />
+export function Logo({ className = '', dark = false }) {
+  return <img src={dark ? logoWine : logoImg} alt="The Local Tale" className={`h-14 w-auto ${className}`} />
 }
 
 export function PillButton({ to, children, className = '', ...rest }) {
